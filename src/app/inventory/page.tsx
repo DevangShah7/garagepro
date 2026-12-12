@@ -29,6 +29,7 @@ const emptyForm = {
   unit: 'pcs',
   vehicleType: 'car' as VehicleCategory,
   compatibleModel: '',
+  image: '',
 }
 
 export default function InventoryPage() {
@@ -86,6 +87,7 @@ export default function InventoryPage() {
       unit: product.unit,
       vehicleType: product.vehicleType,
       compatibleModel: product.compatibleModel ?? '',
+      image: product.image ?? '',
     })
     setErrors({})
     setModalOpen(true)
@@ -115,9 +117,10 @@ export default function InventoryPage() {
       description: form.description.trim() || undefined,
       sellingPrice: Number(form.sellingPrice),
       purchasePrice: Number(form.purchasePrice),
-      mrp: form.mrp && Number(form.mrp) > 0 ? Number(form.mrp) : undefined,
+      mrp: Number(form.mrp) > 0 ? Number(form.mrp) : 0,
       rating: editing?.rating,
       ratingCount: editing?.ratingCount,
+      image: form.image.trim() || '',
       taxRate: Number(form.taxRate) || 0,
       availableStock: Number(form.availableStock),
       minimumStock: Number(form.minimumStock) || 0,
@@ -225,10 +228,22 @@ export default function InventoryPage() {
             {filtered.map((product) => (
               <TableRow key={product.id} className="border-t border-gray-100 hover:bg-gray-50">
                 <TableCell className="px-5 py-3">
-                  <p className="font-medium text-charcoal">{product.name}</p>
-                  <p className="text-xs text-gray-500">
-                    {product.brand} · {product.category} · GST {product.taxRate}%
-                  </p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gray-100">
+                      {product.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element -- local SVG artwork
+                        <img src={product.image} alt="" className="h-full w-full object-cover" />
+                      ) : (
+                        <Package className="h-4 w-4 text-gray-400" />
+                      )}
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-medium text-charcoal">{product.name}</p>
+                      <p className="text-xs text-gray-500">
+                        {product.brand} · {product.category} · GST {product.taxRate}%
+                      </p>
+                    </div>
+                  </div>
                 </TableCell>
                 <TableCell className="px-5 py-3">
                   <p className="font-mono text-xs text-gray-700">{product.sku}</p>
@@ -363,6 +378,18 @@ export default function InventoryPage() {
               placeholder="Optional — shows a strike-through in the store"
             />
           </Field>
+          <div className="sm:col-span-2">
+            <Field label="Photo URL">
+              <Input
+                value={form.image}
+                onChange={(e) => setForm({ ...form, image: e.target.value })}
+                placeholder="/parts/engine-oil.svg or https://…"
+              />
+            </Field>
+            <p className="mt-1 text-xs text-gray-400">
+              Shown on the Spare Parts Store card, detail sheet and cart. Leave blank to use the category artwork.
+            </p>
+          </div>
           <Field label="GST rate (%)">
             <select
               value={form.taxRate}

@@ -133,8 +133,19 @@ export default function CustomerPresentationPage() {
               onClick={() => setSelected(product)}
               className="block w-full text-left"
             >
-              <div className="flex h-40 items-center justify-center bg-gradient-to-br from-gray-100 via-gray-50 to-orange-50">
-                <Package className="h-14 w-14 text-primary/30 transition group-hover:scale-105 group-hover:text-primary/50" />
+              <div className="flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br from-gray-100 via-gray-50 to-orange-50">
+                {product.image ? (
+                  <span className="flex h-full w-full items-center justify-center bg-[#0f1626]">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- local SVG artwork */}
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="h-full w-full object-contain p-3 transition group-hover:scale-105"
+                    />
+                  </span>
+                ) : (
+                  <Package className="h-14 w-14 text-primary/30 transition group-hover:scale-105 group-hover:text-primary/50" />
+                )}
               </div>
               <div className="p-4">
                 <div className="flex items-center justify-between gap-2">

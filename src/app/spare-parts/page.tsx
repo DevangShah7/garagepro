@@ -477,10 +477,19 @@ export default function SparePartsStorePage() {
                     className="absolute inset-0"
                     style={{ background: `radial-gradient(circle at 32% 28%, ${style.glow}, transparent 62%)` }}
                   />
-                  <Icon
-                    className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/20 transition group-hover:scale-105 group-hover:text-white/30"
-                    strokeWidth={1.1}
-                  />
+                  {product.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- local SVG artwork, not optimisable by next/image
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="absolute inset-0 h-full w-full object-cover transition duration-300 group-hover:scale-[1.04]"
+                    />
+                  ) : (
+                    <Icon
+                      className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 text-white/20 transition group-hover:scale-105 group-hover:text-white/30"
+                      strokeWidth={1.1}
+                    />
+                  )}
                   <span className="absolute left-2 top-2 rounded bg-black/45 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white/65 backdrop-blur">
                     {product.brand}
                   </span>
@@ -692,15 +701,24 @@ export default function SparePartsStorePage() {
                   background: `radial-gradient(circle at 35% 30%, ${categoryStyle(detail.category).glow}, transparent 65%)`,
                 }}
               />
-              {(() => {
-                const Icon = categoryStyle(detail.category).icon
-                return (
-                  <Icon
-                    className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 text-white/25"
-                    strokeWidth={1}
-                  />
-                )
-              })()}
+              {detail.image ? (
+                // eslint-disable-next-line @next/next/no-img-element -- local SVG artwork
+                <img
+                  src={detail.image}
+                  alt={detail.name}
+                  className="absolute inset-0 h-full w-full object-contain"
+                />
+              ) : (
+                (() => {
+                  const Icon = categoryStyle(detail.category).icon
+                  return (
+                    <Icon
+                      className="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 text-white/25"
+                      strokeWidth={1}
+                    />
+                  )
+                })()
+              )}
               <button
                 type="button"
                 aria-label="Close"
@@ -964,9 +982,18 @@ export default function SparePartsStorePage() {
                         className="flex items-center gap-3 rounded-xl bg-white/[0.03] p-2.5 ring-1 ring-white/[0.05]"
                       >
                         <span
-                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${categoryStyle(product.category).gradient}`}
+                          className={`relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br ${categoryStyle(product.category).gradient}`}
                         >
-                          <Icon className="h-5 w-5 text-white/35" />
+                          {product.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- local SVG artwork
+                            <img
+                              src={product.image}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <Icon className="h-5 w-5 text-white/35" />
+                          )}
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-[12.5px] font-medium text-white/90">{product.name}</p>

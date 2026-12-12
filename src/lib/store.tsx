@@ -44,16 +44,19 @@ function loadData(): AppData {
     if (!raw) return seedData
     const parsed = JSON.parse(raw) as AppData
     if (!parsed || parsed.version !== seedData.version) return seedData
-    // One-time migration for workspaces saved before the storefront existed:
-    // copy list prices and ratings from the seed catalogue.
-    const hasStorefrontData = parsed.products?.some((product) => product.mrp !== undefined)
-    const products = hasStorefrontData
-      ? parsed.products
-      : parsed.products?.map((product) => ({
-          ...product,
-          ...seedData.products.find((seeded) => seeded.id === product.id),
-          ...product,
-        }))
+    // Fill in storefront presentation fields (list price, rating, photo) that a
+    // workspace saved before the store existed would be missing.
+    const products = parsed.products?.map((product) => {
+      const seeded = seedData.products.find((entry) => entry.id === product.id)
+      if (!seeded) return product
+      return {
+        ...product,
+        mrp: product.mrp ?? seeded.mrp,
+        rating: product.rating ?? seeded.rating,
+        ratingCount: product.ratingCount ?? seeded.ratingCount,
+        image: product.image ?? seeded.image,
+      }
+    })
     return {
       ...seedData,
       ...parsed,

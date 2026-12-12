@@ -571,15 +571,18 @@ const seed: AppData = {
  * Storefront presentation metadata: list price (MRP) and customer ratings.
  * Kept separate so the workshop data above stays focused on operations.
  */
-const storefrontDetails: Record<string, { mrp: number; rating: number; ratingCount: number }> = {
-  'p-1': { mrp: 3899, rating: 4.6, ratingCount: 214 },
-  'p-2': { mrp: 2999, rating: 4.7, ratingCount: 158 },
-  'p-3': { mrp: 949, rating: 4.4, ratingCount: 96 },
-  'p-4': { mrp: 3450, rating: 4.8, ratingCount: 302 },
-  'p-5': { mrp: 2199, rating: 4.5, ratingCount: 451 },
-  'p-6': { mrp: 6499, rating: 4.6, ratingCount: 187 },
-  'p-7': { mrp: 520, rating: 4.3, ratingCount: 64 },
-  'p-8': { mrp: 785, rating: 4.5, ratingCount: 122 },
+const storefrontDetails: Record<
+  string,
+  { mrp: number; rating: number; ratingCount: number; image?: string }
+> = {
+  'p-1': { mrp: 3899, rating: 4.6, ratingCount: 214, image: '/parts/engine-oil.svg' },
+  'p-2': { mrp: 2999, rating: 4.7, ratingCount: 158, image: '/parts/brake-pads.svg' },
+  'p-3': { mrp: 949, rating: 4.4, ratingCount: 96, image: '/parts/air-filter.svg' },
+  'p-4': { mrp: 3450, rating: 4.8, ratingCount: 302, image: '/parts/chain-sprocket.svg' },
+  'p-5': { mrp: 2199, rating: 4.5, ratingCount: 451, image: '/parts/scooter-tyre.svg' },
+  'p-6': { mrp: 6499, rating: 4.6, ratingCount: 187, image: '/parts/battery.svg' },
+  'p-7': { mrp: 520, rating: 4.3, ratingCount: 64, image: '/parts/clutch-cable.svg' },
+  'p-8': { mrp: 785, rating: 4.5, ratingCount: 122, image: '/parts/coolant.svg' },
 }
 
 export const seedData: AppData = {

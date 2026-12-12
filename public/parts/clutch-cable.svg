@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Clutch cable with metal ferrules">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d5a72"/>
+      <stop offset="50%" stop-color="#1c2331"/>
+      <stop offset="100%" stop-color="#0b0f17"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f6ff"/>
+      <stop offset="45%" stop-color="#b3c0d6"/>
+      <stop offset="100%" stop-color="#5a6780"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="162" r="130" fill="url(#glow)"/>
+  <ellipse cx="200" cy="276" rx="120" ry="13" fill="#000000" opacity="0.5"/>
+
+  <!-- cable sweep -->
+  <path d="M74 214C118 118 244 96 296 142c34 30 30 74 4 92"
+        fill="none" stroke="#3d4a61" stroke-width="22" stroke-linecap="round"/>
+  <path d="M74 214C118 118 244 96 296 142c34 30 30 74 4 92"
+        fill="none" stroke="url(#sheath)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M74 214C118 118 244 96 296 142c34 30 30 74 4 92"
+        fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- exposed inner wire -->
+  <path d="M300 234c-16 10-38 4-46-14" fill="none" stroke="#cfd8e8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 210c-8-16-24-22-40-14" fill="none" stroke="#cfd8e8" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- barrel ferrules -->
+  <g transform="translate(58 190) rotate(-28)">
+    <rect x="-16" y="-12" width="32" height="24" rx="9" fill="url(#metal)"/>
+    <circle cx="0" cy="0" r="4" fill="#0b0f17" opacity="0.7"/>
+  </g>
+  <g transform="translate(296 234) rotate(18)">
+    <rect x="-16" y="-12" width="32" height="24" rx="9" fill="url(#metal)"/>
+    <circle cx="0" cy="0" r="4" fill="#0b0f17" opacity="0.7"/>
+  </g>
+
+  <!-- adjuster nut -->
+  <g transform="translate(120 166) rotate(-32)">
+    <rect x="-18" y="-11" width="36" height="22" rx="5" fill="url(#metal)"/>
+    <line x1="-12" y1="-11" x2="-12" y2="11" stroke="#5a6780" stroke-width="2"/>
+    <line x1="-4" y1="-11" x2="-4" y2="11" stroke="#5a6780" stroke-width="2"/>
+    <line x1="4" y1="-11" x2="4" y2="11" stroke="#5a6780" stroke-width="2"/>
+    <line x1="12" y1="-11" x2="12" y2="11" stroke="#5a6780" stroke-width="2"/>
+  </g>
+</svg>

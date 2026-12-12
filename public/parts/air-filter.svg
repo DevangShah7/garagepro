@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Pleated engine air filter">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5872"/>
+      <stop offset="50%" stop-color="#222b3e"/>
+      <stop offset="100%" stop-color="#0e1420"/>
+    </linearGradient>
+    <linearGradient id="pleat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fafc"/>
+      <stop offset="45%" stop-color="#cfd8e6"/>
+      <stop offset="100%" stop-color="#8b97ab"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="160" r="132" fill="url(#glow)"/>
+  <ellipse cx="200" cy="276" rx="118" ry="14" fill="#000000" opacity="0.55"/>
+
+  <g transform="rotate(-4 200 160)">
+    <rect x="72" y="106" width="256" height="108" rx="18" fill="url(#frame)"/>
+    <rect x="86" y="118" width="228" height="84" rx="12" fill="#0a0f19"/>
+    <g fill="url(#pleat)">
+      <rect x="92" y="120" width="10" height="80" rx="3"/>
+      <rect x="110" y="120" width="10" height="80" rx="3"/>
+      <rect x="128" y="120" width="10" height="80" rx="3"/>
+      <rect x="146" y="120" width="10" height="80" rx="3"/>
+      <rect x="164" y="120" width="10" height="80" rx="3"/>
+      <rect x="182" y="120" width="10" height="80" rx="3"/>
+      <rect x="200" y="120" width="10" height="80" rx="3"/>
+      <rect x="218" y="120" width="10" height="80" rx="3"/>
+      <rect x="236" y="120" width="10" height="80" rx="3"/>
+      <rect x="254" y="120" width="10" height="80" rx="3"/>
+      <rect x="272" y="120" width="10" height="80" rx="3"/>
+      <rect x="290" y="120" width="10" height="80" rx="3"/>
+    </g>
+    <rect x="72" y="106" width="256" height="26" rx="18" fill="url(#edge)"/>
+    <rect x="86" y="118" width="228" height="6" rx="3" fill="#000000" opacity="0.35"/>
+  </g>
+</svg>

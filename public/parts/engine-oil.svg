@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Fully synthetic engine oil jug">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="plastic" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#33405c"/>
+      <stop offset="45%" stop-color="#1a2234"/>
+      <stop offset="100%" stop-color="#0b101c"/>
+    </linearGradient>
+    <linearGradient id="plasticEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a5a7d"/>
+      <stop offset="100%" stop-color="#161d2d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="50%" stop-color="#ffd400"/>
+      <stop offset="100%" stop-color="#d9a400"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd400"/>
+      <stop offset="100%" stop-color="#e0a800"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="200" cy="168" r="126" fill="url(#glow)"/>
+  <ellipse cx="200" cy="288" rx="92" ry="13" fill="#000000" opacity="0.55"/>
+
+  <path d="M264 132c34 3 34 70 0 74" fill="none" stroke="url(#plasticEdge)" stroke-width="17" stroke-linecap="round"/>
+  <rect x="126" y="96" width="140" height="180" rx="26" fill="url(#plastic)" stroke="#5d7096" stroke-opacity="0.5" stroke-width="2"/>
+  <path d="M150 96V74c0-6 5-11 11-11h74c6 0 11 5 11 11v22z" fill="url(#plasticEdge)"/>
+  <rect x="146" y="46" width="66" height="24" rx="9" fill="url(#gold)"/>
+  <rect x="132" y="102" width="34" height="166" rx="17" fill="url(#shine)"/>
+
+  <rect x="138" y="150" width="124" height="82" rx="12" fill="url(#label)"/>
+  <rect x="150" y="162" width="100" height="8" rx="4" fill="#1b2233" opacity="0.85"/>
+  <text x="200" y="205" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="800" fill="#12172a">5W-30</text>
+  <rect x="150" y="214" width="100" height="6" rx="3" fill="#1b2233" opacity="0.6"/>
+  <rect x="138" y="150" width="124" height="82" rx="12" fill="url(#shine)" opacity="0.5"/>
+</svg>

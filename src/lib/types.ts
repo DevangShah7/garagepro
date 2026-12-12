@@ -90,6 +90,8 @@ export interface Product {
   mrp?: number
   rating?: number
   ratingCount?: number
+  /** Public path or URL of the part photo shown in the storefront. */
+  image?: string
 }
 
 export interface Service {
