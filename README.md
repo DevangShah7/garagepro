@@ -4,6 +4,8 @@ A complete garage / workshop management app for Indian auto service businesses: 
 
 Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**.
 
+**Live demo:** <https://garagepro-eight.vercel.app> — sign in with `owner@garagepro.in` / `garage123`, then open **Spare Parts Store** under Catalogue.
+
 ## Getting started
 
 ```bash
@@ -36,6 +38,7 @@ Open the printed URL (usually <http://localhost:3000>). If port 3000 is busy, Ne
 - **Expenses** — categorised operating costs with spend breakdown.
 - **Reports** — date-range revenue/expense/GST summaries, top customers and products, CSV export and print view.
 - **Customer presentation** — full-screen product showcase with "add to quotation".
+- **Spare Parts Store** (`/spare-parts`) — dark quick-commerce storefront: search, category rail, Top Deals, wishlist, cart with quantity steppers, product detail sheet, and one-tap checkout that creates a draft quotation or a stock-deducting GST invoice.
 - **Settings** — business profile, GST defaults, team & roles, JSON backup and demo-data reset.
 
 ## Data storage (important)

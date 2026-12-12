@@ -52,3 +52,5 @@ dist/
 
 # local logs
 *.log
+
+.vercel
